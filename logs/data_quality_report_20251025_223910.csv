@@ -1,0 +1,5 @@
+metric,source,column_name,score_%,n_values,n_conform,n_non_conform
+conformity,Consommation_Evry,Code_Postal,100.0,12.0,12.0,0.0
+completeness,Consommation_Evry,Code_Postal,100.0,,,
+duplicates,Consommation_Evry,Code_Postal,75.0,,,
+granularity,Consommation_Evry,Code_Postal,0.0,,,

@@ -1,0 +1,196 @@
+sheets:
+  Consommation_Paris:
+    source_path: "/mnt/c/Users/babir/Downloads/Projects/DataEngineering/Airflow/data/Donnees.xlsx.ods"
+    columns:
+      - name: "ID_Adr"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              data_type: [False, "str"]
+          calculate_completeness: {}
+          calculate_duplicates: {}
+          calculate_granularity: null
+      - name: "Nom_Rue"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              referential:
+                - True
+                - {"ref_sheet": "IRIS", "ref_column": "ID_Rue"}
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+      - name: "Code_Postal"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              data_type: [False, "str"]
+              pattern :
+                - True
+                - ^750\d{2}
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+      - name: "NB_KW_Jour"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              data_type: [True, "str"]
+              outlier: [True, "iqr"]
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+#=========================================================================================================
+  Consommation_Evry:
+    source_path: "/mnt/c/Users/babir/Downloads/Projects/DataEngineering/Airflow/data/Donnees.xlsx.ods"
+    columns:
+      - name: "ID_Adr"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              data_type: [False, "str"]
+              pattern :
+                - True
+                - ^23\d{4}
+          calculate_completeness: {}
+          calculate_duplicates: {}
+          calculate_granularity: null
+      - name: "Nom_Rue"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              referential:
+                - True
+                - {"ref_sheet": "IRIS", "ref_column": "ID_Rue"}
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+      - name: "Code_Postal"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              data_type: [False, "str"]
+              pattern :
+                - True
+                - ^91000
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+      - name: "NB_KW_Jour"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              data_type: [False, "str"]
+              outlier: [True, "iqr"]
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+#======================================================================================================
+  CSP:
+    source_path: "/mnt/c/Users/babir/Downloads/Projects/DataEngineering/Airflow/data/Donnees.xlsx.ods"
+    columns:
+      - name: "ID_CSP"
+        quality_factors:
+          calculate_conformity: null
+          calculate_completeness: {}
+          calculate_duplicates: {}
+          calculate_granularity: null
+      - name: "Desc"
+        quality_factors:
+          calculate_conformity: null
+          calculate_completeness: {}
+          calculate_duplicates: {}
+          calculate_granularity: null
+      - name: "Salair_Moyen"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              outlier: [True, "iqr"]
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+#====================================================================================================
+  Population_Paris:
+    source_path: "/mnt/c/Users/babir/Downloads/Projects/DataEngineering/Airflow/data/Donnees.xlsx.ods"
+    columns:
+      - name: "ID_Personne"
+        quality_factors:
+          calculate_conformity: null
+          calculate_completeness: {}
+          calculate_duplicates: {}
+          calculate_granularity: null
+      - name: "Adresse"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              data_type: [False, "str"]
+              pattern :
+                - True
+                - ^Paris,\s\d+\s+rue\s[A-Za-zéèàâçùîôûäëïöü' -]+$
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+      - name: "CSP"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              referential:
+                - True
+                - {"ref_sheet": "CSP", "ref_column": "Desc"}
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+#=====================================================================================================
+  Population_Evry:
+    source_path: "/mnt/c/Users/babir/Downloads/Projects/DataEngineering/Airflow/data/Donnees.xlsx.ods"
+    columns:
+      - name: "ID_Personne"
+        quality_factors:
+          calculate_conformity: null
+          calculate_completeness: {}
+          calculate_duplicates: {}
+          calculate_granularity: null
+      - name: "Adresse"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              pattern :
+                - True
+                - ^Evry-Courcouronnes,\s\d{5},\s\d+\s+(rue|boulevard|avenue|allée|impasse|place)\s[A-Za-zÀ-ÿ' -]+$
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+      - name: "CSP"
+        quality_factors:
+          calculate_conformity:
+            rules:
+              referential:
+                - True
+                - {"ref_sheet": "CSP", "ref_column": "ID_CSP"}
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+#===================================================================================================
+  IRIS:
+    source_path: "/mnt/c/Users/babir/Downloads/Projects/DataEngineering/Airflow/data/Donnees.xlsx.ods"
+    columns:
+      - name: "ID_Rue"
+        quality_factors:
+          calculate_conformity: null
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+      - name: "ID_Ville"
+        quality_factors:
+          calculate_conformity: 
+            rules:
+              allowed_values: [False, 'Paris', 'Evry-Courcouronnes']
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null
+      - name: "ID_IRIS"
+        quality_factors:
+          calculate_conformity: null
+          calculate_completeness: {}
+          calculate_duplicates: null
+          calculate_granularity: null

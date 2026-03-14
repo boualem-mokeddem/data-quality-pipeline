@@ -1,0 +1,6 @@
+metric,source,column_name,score_%,is_conform,n_values,n_conform,n_non_conform
+conformity,Consommation_Evry,N,100.0,True,12,12,0
+conformity,Consommation_Evry,Code_Postal,100.0,True,12,12,0
+conformity,CSP,Salair_Moyen,100.0,True,6,6,0
+conformity,Population_Evry,Adresse,100.0,True,12,12,0
+conformity,Population_Evry,CSP,100.0,True,12,12,0
